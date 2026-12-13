@@ -15,10 +15,10 @@ Use these exact phrasing patterns when prompting the Gemini Data Science Agent i
 
 1. **BigQuery Verification Query `Syntax error: Unexpected keyword ROWS`:**
    * **Cause:** `ROWS` is a reserved keyword in GoogleSQL. Using `COUNT(*) AS rows` fails in `bq query`.
-   * **Fix:** Alias the column as `row_count` (fixed in [`infra/02_load_bigquery_dataset.sh`](../../../../infra/02_load_bigquery_dataset.sh)).
+   * **Fix:** Alias the column as `row_count` (fixed in [`infra/02_load_bigquery_dataset.sh`](../../../../challenge-01-agentic-data-scientist/infra/02_load_bigquery_dataset.sh)).
 2. **Non-Interactive IAM Binding Fails on Conditional Policy Projects:**
    * **Cause:** `gcloud projects add-iam-policy-binding` prompts or errors if the project already has conditional IAM bindings.
-   * **Fix:** Always pass `--condition=None` (included in [`infra/01_enable_apis_and_iam.sh`](../../../../infra/01_enable_apis_and_iam.sh)).
+   * **Fix:** Always pass `--condition=None` (included in [`infra/01_enable_apis_and_iam.sh`](../../../../challenge-01-agentic-data-scientist/infra/01_enable_apis_and_iam.sh)).
 3. **`XGBClassifier` / `BOOSTED_TREE_CLASSIFIER` Takes 10+ Minutes on On-Demand Slots:**
    * **Cause:** 40–50 sequential boosting iterations execute multiple BigQuery ML SQL training rounds on shared on-demand slots (`Slot-time` reflects parallel slot-hours, not wall-clock minutes).
    * **Fix:** Monitor progress in **BigQuery -> Jobs Explorer -> Performance**; for interactive demos, use `n_estimators=10` in BigFrames or `MAX_ITERATIONS = 15` with `EARLY_STOP = TRUE` in BigQuery ML SQL.
