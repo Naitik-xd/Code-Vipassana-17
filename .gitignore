@@ -5,12 +5,16 @@
 *.json
 !**/notebooks/*.ipynb
 !**/data/schemas/*.json
+!**/infra/dq_specs/*.json
 credentials/
 secrets/
 
-# Generated bulk synthetic CSVs (regenerated via challenge-01-agentic-data-scientist/data/generate_auraretail_data.py)
-# Keep sample_marketing_campaigns.csv tracked for direct DSA CSV upload!
+# Generated bulk synthetic CSVs & rendered Challenge 2 artifacts
+# Keep sample_marketing_campaigns.csv and eval/*.template.jsonl tracked!
 **/data/generated/
+**/knowledge_signals/generated_pdfs/
+**/eval/enrichment_eval_set.jsonl
+**/kc_workspace/
 
 # Python artifacts
 __pycache__/
