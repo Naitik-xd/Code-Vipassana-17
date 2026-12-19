@@ -16,7 +16,7 @@ This repository consolidates all **5 Code Vipassana 17 (Skill-Ville) challenges*
 | **01** | **A Day in the Life of an Agentic Data Scientist** | ✅ Completed | [`challenge-01-agentic-data-scientist/`](./challenge-01-agentic-data-scientist/README.md) | [`auraretail-agentic-ds`](./.agents/skills/auraretail-agentic-ds/SKILL.md) | BigQuery Data Canvas, Colab Enterprise DSA, `bigframes` 2.0 (`ROC-AUC 0.894`), BQML (`BOOSTED_TREE` + `ARIMA_PLUS`), Managed Spark 4.0 |
 | **02** | **Semantic Data Prep, Unstructured Enrichment & Context Sets** | ✅ Completed | [`challenge-02-knowledge-catalog-semantics/`](./challenge-02-knowledge-catalog-semantics/README.md) | [`auraretail-kc-lab`](./.agents/skills/auraretail-kc-lab/SKILL.md) | Knowledge Catalog, Object Tables + Gemini PDF extraction, Data Profiling & AutoDQ, Business Glossary, OKF v0.2 (`kcmd`), `LookupContext` API, Remote MCP (`15` tools), `$605.8k → $17.7k` delta |
 | **03** | **Borderless Lakehouse (Apache Iceberg & BigLake)** | ✅ Completed | [`challenge-03-borderless-lakehouse/`](./challenge-03-borderless-lakehouse/README.md) | [`auraretail-lakehouse-lab`](./.agents/skills/auraretail-lakehouse-lab/SKILL.md) | BigLake Iceberg REST Catalog (`vended-credentials`), Managed Spark `2.3.47` (`v1 -> v3` ACID + Schema Evolution), PyIceberg, BigQuery 4-part `P.C.N.T.` + Time Travel (`-$33,965.97` delta), `v_vip_fulfillment_risk` |
-| **04** | *Challenge 04 — TBD* | ⏳ Upcoming | [`challenge-04/`](./challenge-04/README.md) | *TBD* | Placeholder ready for Challenge 04 implementation & docs |
+| **04** | **AlloyDB PG 18 Lakehouse Federation, Sync & Direct Iceberg** | ✅ Completed | [`challenge-04-alloydb-lakehouse-sync/`](./challenge-04-alloydb-lakehouse-sync/README.md) | [`auraretail-alloydb-lab`](./.agents/skills/auraretail-alloydb-lab/SKILL.md) | AlloyDB PG 18 (`bigquery_fdw`, `alloydb_sync` `0.20 ms` mirror + `133` `AUTO_ESCALATED` queue, `USING iceberg` + Columnar Engine `2.741 ms`), `$2,499.00` live VIP rescue |
 | **05** | *Challenge 05 — TBD* | ⏳ Upcoming | [`challenge-05/`](./challenge-05/README.md) | *TBD* | Placeholder ready for Challenge 05 implementation & docs |
 
 ---
@@ -53,6 +53,16 @@ This repository consolidates all **5 Code Vipassana 17 (Skill-Ville) challenges*
   * Verified zero-copy OSS reads via `PyIceberg` + `PyArrow` (`2,724` priority-reroute-eligible shipments), BigQuery 4-part `P.C.N.T.` joins, and BigQuery Time Travel proving `CAR-SKYLINE` VIP revenue-at-risk dropped from **`$91,093.17`** (`360` orders) to **`$57,127.20`** (`233` orders, **`-$33,965.97`** delta).
   * Published `auraretail_ds.v_vip_fulfillment_risk` (`133` `CRITICAL_REROUTE_AND_RESTOCK` orders = `$66,169.39`) and verified `5` `@biglake` entries + `LookupContext` YAML in Knowledge Catalog.
 
+### Challenge 04 — AlloyDB PostgreSQL 18 Lakehouse Federation, Managed Sync & Direct Apache Iceberg
+* **Full Walkthrough & Metrics:** [`challenge-04-alloydb-lakehouse-sync/README.md`](./challenge-04-alloydb-lakehouse-sync/README.md)
+* **Implementation Guide:** [`docs/IMPLEMENTATION_GUIDE.md`](./challenge-04-alloydb-lakehouse-sync/docs/IMPLEMENTATION_GUIDE.md)
+* **Agent Skill:** [`auraretail-alloydb-lab/SKILL.md`](./.agents/skills/auraretail-alloydb-lab/SKILL.md)
+* **Verified Outcomes (GCP Project `gdp-event-7jweq3`, Region `asia-south1`):**
+  * Provisioned AlloyDB PostgreSQL 18.6 (`auraretail-pg18-cluster` / `auraretail-pg18-primary`, `2 vCPU`) with VPC Private Services Access, all 6 lakehouse flags enabled at creation time, and 5 per-cluster SA IAM roles.
+  * Created companion `end-user` BigLake catalog `auraretail_lakehouse_euc` (`carrier_sla_metrics`, `historical_vip_fulfillment_log`) + materialized 3-part BigQuery sync serving tables (`vip_fulfillment_risk_snapshot`, `warehouse_inventory_snapshot`).
+  * Verified all 3 patterns side-by-side (`verify_part4_end_to_end()`): **`bigquery_fdw`** live pushdown (`3,746.75 ms` SQL / `2,148.3 ms` proxy), **`alloydb_sync`** 1h mirror (`0.20 ms` SQL) & writable `vip_reroute_queue` (`133` `AUTO_ESCALATED` = `$66,169.39`, `1.71 ms` SQL), and **`USING iceberg`** with Columnar Engine `Usable` + **`Custom Scan (columnar scan)`** (`2.741 ms` in `EXPLAIN ANALYZE`).
+  * Published `v_live_vip_checkout_guard` and executed `trigger_vip_priority_reroute('CART-2026-0001')` protecting **`$2,499.00`** in live checkout revenue (`0.22 ms` ledger check).
+
 ---
 
 ## Repository Structure
@@ -63,7 +73,8 @@ Code-Vipassana-17/
 │   └── skills/                                 # Auto-discovered Agent Skills across all challenges
 │       ├── auraretail-agentic-ds/              # Challenge 01 skill + troubleshooting reference
 │       ├── auraretail-kc-lab/                  # Challenge 02 skill + troubleshooting reference
-│       └── auraretail-lakehouse-lab/           # Challenge 03 skill + troubleshooting reference
+│       ├── auraretail-lakehouse-lab/           # Challenge 03 skill + troubleshooting reference
+│       └── auraretail-alloydb-lab/             # Challenge 04 skill + troubleshooting reference
 ├── challenge-01-agentic-data-scientist/        # ✅ Challenge 01 (complete implementation + 9 screenshots)
 │   ├── config/
 │   ├── data/
@@ -103,7 +114,19 @@ Code-Vipassana-17/
 │   ├── .env.example
 │   ├── README.md
 │   └── requirements.txt
-├── challenge-04/                               # ⏳ Challenge 04 workspace + flexible README template
+├── challenge-04-alloydb-lakehouse-sync/        # ✅ Challenge 04 (complete implementation + 5 screenshots)
+│   ├── data/
+│   ├── docs/
+│   ├── infra/
+│   ├── okf_extension/
+│   ├── screenshots/
+│   ├── scripts/
+│   ├── sql/
+│   ├── tests/
+│   ├── .env.example
+│   ├── README.md
+│   └── requirements.txt
+├── challenge-05/                               # ⏳ Challenge 05 workspace + flexible README template
 │   └── README.md
 ├── challenge-04/                               # ⏳ Challenge 04 workspace + flexible README template
 │   └── README.md
