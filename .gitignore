@@ -15,6 +15,9 @@ secrets/
 **/knowledge_signals/generated_pdfs/
 **/eval/enrichment_eval_set.jsonl
 **/kc_workspace/
+**/toolbox/toolbox
+**/toolbox/tools.yaml
+**/sql/rendered/
 
 # Python artifacts
 __pycache__/

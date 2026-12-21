@@ -17,7 +17,7 @@ This repository consolidates all **5 Code Vipassana 17 (Skill-Ville) challenges*
 | **02** | **Semantic Data Prep, Unstructured Enrichment & Context Sets** | ✅ Completed | [`challenge-02-knowledge-catalog-semantics/`](./challenge-02-knowledge-catalog-semantics/README.md) | [`auraretail-kc-lab`](./.agents/skills/auraretail-kc-lab/SKILL.md) | Knowledge Catalog, Object Tables + Gemini PDF extraction, Data Profiling & AutoDQ, Business Glossary, OKF v0.2 (`kcmd`), `LookupContext` API, Remote MCP (`15` tools), `$605.8k → $17.7k` delta |
 | **03** | **Borderless Lakehouse (Apache Iceberg & BigLake)** | ✅ Completed | [`challenge-03-borderless-lakehouse/`](./challenge-03-borderless-lakehouse/README.md) | [`auraretail-lakehouse-lab`](./.agents/skills/auraretail-lakehouse-lab/SKILL.md) | BigLake Iceberg REST Catalog (`vended-credentials`), Managed Spark `2.3.47` (`v1 -> v3` ACID + Schema Evolution), PyIceberg, BigQuery 4-part `P.C.N.T.` + Time Travel (`-$33,965.97` delta), `v_vip_fulfillment_risk` |
 | **04** | **AlloyDB PG 18 Lakehouse Federation, Sync & Direct Iceberg** | ✅ Completed | [`challenge-04-alloydb-lakehouse-sync/`](./challenge-04-alloydb-lakehouse-sync/README.md) | [`auraretail-alloydb-lab`](./.agents/skills/auraretail-alloydb-lab/SKILL.md) | AlloyDB PG 18 (`bigquery_fdw`, `alloydb_sync` `0.20 ms` mirror + `133` `AUTO_ESCALATED` queue, `USING iceberg` + Columnar Engine `2.741 ms`), `$2,499.00` live VIP rescue |
-| **05** | *Challenge 05 — TBD* | ⏳ Upcoming | [`challenge-05/`](./challenge-05/README.md) | *TBD* | Placeholder ready for Challenge 05 implementation & docs |
+| **05** | **Multi-Agent Data App (Google ADK + MCP Toolbox on Cloud Run)** | ✅ Completed | [`challenge-05-adk-mcp-app/`](./challenge-05-adk-mcp-app/README.md) | [`auraretail-adk-mcp-lab`](./.agents/skills/auraretail-adk-mcp-lab/SKILL.md) | Google ADK 4-agent team (`gemini-3.8-flash`), MCP Toolbox `v1.19.0` (Knowledge Catalog, BQ/Iceberg, AlloyDB RO & gated write), Secret Manager + Cloud Run (`$6,124` protected) |
 
 ---
 
@@ -63,6 +63,15 @@ This repository consolidates all **5 Code Vipassana 17 (Skill-Ville) challenges*
   * Verified all 3 patterns side-by-side (`verify_part4_end_to_end()`): **`bigquery_fdw`** live pushdown (`3,746.75 ms` SQL / `2,148.3 ms` proxy), **`alloydb_sync`** 1h mirror (`0.20 ms` SQL) & writable `vip_reroute_queue` (`133` `AUTO_ESCALATED` = `$66,169.39`, `1.71 ms` SQL), and **`USING iceberg`** with Columnar Engine `Usable` + **`Custom Scan (columnar scan)`** (`2.741 ms` in `EXPLAIN ANALYZE`).
   * Published `v_live_vip_checkout_guard` and executed `trigger_vip_priority_reroute('CART-2026-0001')` protecting **`$2,499.00`** in live checkout revenue (`0.22 ms` ledger check).
 
+### Challenge 05 — Multi-Agent Data App with Google ADK & MCP Toolbox on Cloud Run
+* **Full Walkthrough & Metrics:** [`challenge-05-adk-mcp-app/README.md`](./challenge-05-adk-mcp-app/README.md)
+* **Implementation Guide:** [`docs/IMPLEMENTATION_GUIDE.md`](./challenge-05-adk-mcp-app/docs/IMPLEMENTATION_GUIDE.md)
+* **Agent Skill:** [`auraretail-adk-mcp-lab/SKILL.md`](./.agents/skills/auraretail-adk-mcp-lab/SKILL.md)
+* **Verified Outcomes (GCP Project `gdp-event-7jweq3`, Region `asia-south1`):**
+  * Built the 4-agent Google ADK hierarchy (`gemini-3.8-flash` on Gemini Enterprise Agent Platform) backed by MCP Toolbox `v1.19.0` across 4 least-privilege toolsets (Knowledge Catalog, BigQuery + BigLake Iceberg, AlloyDB Read-Only, and gated `alloydb_trigger_vip_reroute`).
+  * Verified live closed-loop checkout rescue on **`CART-2026-0009`** (`$3,624.66` / `$3,625`, `CAR-APACX → CAR-SKYLINE`, `Intervention #2`), adding directly to the Saved Orders Log alongside `CART-2026-0001` (`$2,499`).
+  * Deployed to **Cloud Run** (`auraretail-command-center`) with dedicated SA `auraretail-part5-sa` and Secret Manager (`auraretail-alloydb-password`), reflecting live updated KPIs (**`13`** orders at risk, **`$22.3K`** exposed, **`$6,124`** VIP Revenue Protected across `2` saved & audited orders).
+
 ---
 
 ## Repository Structure
@@ -70,11 +79,12 @@ This repository consolidates all **5 Code Vipassana 17 (Skill-Ville) challenges*
 ```text
 Code-Vipassana-17/
 ├── .agents/
-│   └── skills/                                 # Auto-discovered Agent Skills across all challenges
+│   └── skills/                                 # Auto-discovered Agent Skills across all 5 challenges
 │       ├── auraretail-agentic-ds/              # Challenge 01 skill + troubleshooting reference
 │       ├── auraretail-kc-lab/                  # Challenge 02 skill + troubleshooting reference
 │       ├── auraretail-lakehouse-lab/           # Challenge 03 skill + troubleshooting reference
-│       └── auraretail-alloydb-lab/             # Challenge 04 skill + troubleshooting reference
+│       ├── auraretail-alloydb-lab/             # Challenge 04 skill + troubleshooting reference
+│       └── auraretail-adk-mcp-lab/             # Challenge 05 skill + troubleshooting reference
 ├── challenge-01-agentic-data-scientist/        # ✅ Challenge 01 (complete implementation + 9 screenshots)
 │   ├── config/
 │   ├── data/
@@ -126,12 +136,20 @@ Code-Vipassana-17/
 │   ├── .env.example
 │   ├── README.md
 │   └── requirements.txt
-├── challenge-05/                               # ⏳ Challenge 05 workspace + flexible README template
-│   └── README.md
-├── challenge-04/                               # ⏳ Challenge 04 workspace + flexible README template
-│   └── README.md
-├── challenge-05/                               # ⏳ Challenge 05 workspace + flexible README template
-│   └── README.md
+├── challenge-05-adk-mcp-app/                   # ✅ Challenge 05 (complete implementation + 4 screenshots)
+│   ├── app/
+│   ├── auraretail_agent/
+│   ├── docs/
+│   ├── infra/
+│   ├── screenshots/
+│   ├── tests/
+│   ├── toolbox/
+│   ├── .dockerignore
+│   ├── .env.example
+│   ├── Dockerfile
+│   ├── entrypoint.sh
+│   ├── README.md
+│   └── requirements.txt
 ├── .gitignore
 ├── AGENTS.md
 ├── LICENSE
@@ -140,14 +158,10 @@ Code-Vipassana-17/
 
 ---
 
-## Adding or Updating a Challenge (02–05)
+## Series Conventions
 
-Each `challenge-0X/` folder is intentionally flexible so you can drop in new code without restructuring the repo:
-
-1. **Rename (optional) & populate the folder:** Keep `challenge-0X/` or rename it to `challenge-0X-<short-slug>/` and add your `src/`, `notebooks/`, `infra/`, `sql/`, `screenshots/`, `.env.example`, and `requirements.txt`.
-2. **Fill in the challenge `README.md`:** Replace the template sections in `challenge-0X/README.md` with your architecture, live metrics, screenshots, and reproduction commands.
-3. **Register any new Agent Skill:** Place reusable skills under `.agents/skills/<skill-name>/SKILL.md` and document them in [`AGENTS.md`](./AGENTS.md).
-4. **Update the Master Index:** Update the row for Challenge `0X` in the [Challenges Index](#challenges-index) table above (status, title, folder link, skill link, and highlights) and add a short entry under [Completed Highlights](#completed-highlights).
+* Every challenge lives in its own self-contained `challenge-0X-<slug>/` folder with a dedicated `README.md`, runnable infrastructure/SQL/code, and live verification screenshots.
+* All reusable Agent Skills are registered under `.agents/skills/<skill-name>/SKILL.md` and indexed in [`AGENTS.md`](./AGENTS.md).
 
 ---
 
